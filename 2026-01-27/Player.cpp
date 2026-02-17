@@ -1,0 +1,89 @@
+//
+// Created by Michael Boyer on 1/27/26.
+// Clang++ Compiler (LLVM) on macOS 26.2
+// CS 221-01 : Spring 2026
+//
+
+#include <iostream>
+#include <string>
+#include "Player.h"
+using namespace std;
+
+/**
+ * Default constructor for Player.
+ */
+Player::Player()
+{
+    // Populate names with 'unknown' if we receive no names.
+    this->firstname = "unknown";
+    this->lastname = "unknown";
+
+    // Fill array with 0s if we receive no array parameter.
+    for (int i = 0; i < 8; i++)
+        this->stats[i] = 0;
+}
+
+/**
+ * Constructor for the Player class.
+ * @param firstname First name of the player
+ * @param lastname Last name of the player
+ * @param stats Array of stats for the player; plateappearances, atbats, singles,
+ *              doubles, triples, homeruns, walks, hitbypitch
+ */
+Player::Player(const string& firstname, const string& lastname, int stats[8])
+{
+    // Assigning parameters to member variables.
+    this->firstname = firstname;
+    this->lastname = lastname;
+
+    // For every element in the member array,
+    // assign the value in stats to it.
+    for (int i = 0; i < 8; i++)
+        this->stats[i] = stats[i];
+}
+
+/**
+ * Method to read player details from user.
+ * @param in Input stream to read from.
+ */
+void Player::readInput(istream& in)
+{
+    // Taking the first and last name.
+    in >> this->firstname >> this->lastname;
+
+    // Accept 8 integers for our stats.
+    for (int i = 0; i < 8; i++)
+    {
+        in >> this->stats[i];
+    }
+}
+
+/**
+ * Computes batting average for the player using number of total hits divided by at-bats.
+ * @return Batting average of the player.
+ */
+double Player::computeBattingAverages() const
+{
+    // If there are no at-bats, return 0.
+    if (stats[1] == 0) return 0.0;
+
+    // Sum up all total hits (singles, doubles, triples, etc.)
+    int hits = stats[2] + stats[3] + stats[4] + stats[5];
+
+    // Return completed math.
+    return static_cast<double>(hits) / stats[1];
+}
+
+
+/**
+ * Computes on-base percentage of the player using no. of total hits + walks + hit by pitch / by total PAs.
+ * @return On-base percentage of the player.
+ */
+double Player::computeOnBasePercentage() const
+{
+    // Sum up all total hits + walks + hit by pitch.
+    int hitsAndMore = stats[2] + stats[3] + stats[4] + stats[5] + stats[6] + stats[7];
+
+    // Return completed math.
+    return static_cast<double>(hitsAndMore) / stats[0];
+}
