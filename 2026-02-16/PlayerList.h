@@ -1,3 +1,9 @@
+//
+// Created by Michael Boyer on 2/17/26.
+// Clang++ Compiler (LLVM) on macOS 26.2
+// CS 221-01 : Spring 2026
+//
+
 #ifndef PLAYERLIST_H
 #define PLAYERLIST_H
 

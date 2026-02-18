@@ -85,9 +85,9 @@ double Player::getOnBasePercentage() const {
     return static_cast<double>(hitsAndMore) / stats[0];
 }
 
-
 /**
- * Computes slugging percentage of the player using no. of total bases / at-bats.
+ * Computes slugging percentage of the player using no. of total bases /
+ * at-bats.
  * @return Slugging percentage of the player.
  */
 double Player::getSluggingPercentage() const {
@@ -96,7 +96,6 @@ double Player::getSluggingPercentage() const {
                       static_cast<double>(stats[1]);
     return slugging;
 }
-
 
 /**
  * Computes OPS (on-base plus slugging) of the player using on-base percentage +

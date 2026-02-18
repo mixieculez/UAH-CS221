@@ -13,15 +13,15 @@
 #include <string>
 using namespace std;
 
-class Player
-{
+class Player {
     string firstname;
     string lastname;
 
-    // plateappearances, atbats, singles, doubles, triples, homeruns, walks, hitbypitch
+    // plateappearances, atbats, singles, doubles, triples, homeruns, walks,
+    // hitbypitch
     int stats[8] = {};
 
-public:
+   public:
     Player();
     Player(const string& firstname, const string& lastname, int stats[8]);
 
@@ -36,7 +36,6 @@ public:
     double getOnBasePercentage() const;
     double getSluggingPercentage() const;
     double getOPS() const;
-
 };
 
 #endif

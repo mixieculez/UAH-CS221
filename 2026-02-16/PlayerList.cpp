@@ -1,4 +1,11 @@
+//
+// Created by Michael Boyer on 2/17/26.
+// Clang++ Compiler (LLVM) on macOS 26.2
+// CS 221-01 : Spring 2026
+//
+
 #include "PlayerList.h"
+
 #include "Player.h"
 
 PlayerList::PlayerList() {
@@ -12,7 +19,7 @@ int PlayerList::getLen() const { return length; }
 
 bool PlayerList::isEmpty() const { return (head == NULL); }
 
-bool PlayerList::hasNext() const { return (iterator != NULL);}
+bool PlayerList::hasNext() const { return (iterator != NULL); }
 
 Player PlayerList::getNext() {
     Player p = iterator->player;
