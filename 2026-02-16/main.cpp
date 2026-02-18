@@ -6,39 +6,92 @@
 // UPDATED 2/17/26
 //
 
+#include <fstream>
+#include <iomanip>
 #include <iostream>
+#include <string>
+
 #include "Player.h"
+#include "PlayerList.h"
 using namespace std;
 
-int main()
-{
-    // Our sentinel value for the loop.
-    char test = 'y';
+int main() {
+    char test = 'y';    // Our sentinel value for the loop.
+    string inputFile;   // Variable to hold the input file path.
+    string outputFile;  // Variable to hold the output file path.
 
     // Printing our introduction.
     cout << "Welcome to the Baseball Player Statistics Calculator." << endl;
-    cout << "First, provide the input data file using the following format: " << endl;
-    cout << "   firstname lastname plateapps atbats singles doubles triples homeruns walks hbp" << endl;
-    cout << "Then provide the output data file to write the results to." << endl;
+    cout << "First, provide the input data file using the following format: "
+         << endl;
+    cout << "   firstname lastname plateapps atbats singles doubles triples "
+            "homeruns walks hbp"
+         << endl;
+    cout << "Then provide the output data file to write the results to."
+         << endl;
 
-    // Starting our loop.
-    while (test == 'y')
-    {
-        // Creating our player object.
-        Player player;
+    // Prompting for data.
+    cout << "Enter the path to the input file: ";
+    cin >> inputFile;
 
-        // Prompting for data.
-        cout << "Enter the path to the input file: ";
-        player.readInput(cin);
+    cout << "Enter the path to the output file: ";
+    cin >> outputFile;
 
-        // Output batting average and OBP.
-        cout << "PLAYER: " << player.getFirstName() << " " << player.getLastName() << endl;
-        cout << "Batting Average: " << player.getBattingAverages() << endl;
-        cout << "On-Base Percentage: " << player.getOnBasePercentage() << endl;
+    // Opening our file streams.
+    ifstream input(inputFile);
+    ofstream output(outputFile);
 
-        // Prompting if the user wants to continue with a new player.
-        cout << "Do you wish to test another player [y/n]? > ";
-        cin >> test;
+    // Checking for invalid fpaths.
+    if (!input || !output) {
+        cout << "Invalid filepath(s) given." << endl;
+        return 1;
     }
+
+    // Creating our PlayerList.
+    PlayerList players;
+
+    // Starting our loops.
+    cout << "Reading from file..." << endl;
+    while (input.peek() != EOF) {
+        Player p;            // Temporary Player object to add.
+        p.readInput(input);  // Read player details from the current line.
+        if (input) players.add(p);  // Add a node to the linked list.
+    }
+
+    double teamBattingSum = 0.0;  // Variable to hold the team batting average.
+
+    // Getting the iterator pointing to head.
+    players.resetIterator();
+
+    // Beginning header for output file.
+    output << "Team Report — " << players.getLen() << " Players Found" << endl;
+    output << setw(22) << setfill('-') << "+" << setw(14) << setfill('-') << "-" << endl;
+    output << setfill(' ');
+
+    // Beginning iteration through the list and outputting to file.
+    while (players.hasNext()) {
+        Player p = players.getNext(); // Getting the Player from the current node and move to the next.
+
+        string pName = p.getLastName() + ", " + p.getFirstName(); // Formatting name: Last, First.
+
+        output << right << setw(20) << pName << " : " << right << setw(6)
+               << fixed << setprecision(3) << p.getBattingAverages() << " "
+               << right << setw(6) << fixed << setprecision(3) << p.getOPS()
+               << endl;
+
+        teamBattingSum += p.getBattingAverages(); // Adding the player's batting average to the team total.
+    }
+
+    // Adding the team batting average at the end of the file.
+    output << "Team's batting average is " << (teamBattingSum / static_cast<double>(players.getLen()));
+    players.clear(); // Clearing our linked list.
+
+    // Closing our fstreams.
+    input.close();
+    output.close();
+
+    // Notifying user that it has been written and exit.
+    cout << "Output data has been written to: " << outputFile << endl;
+
     return 0;
 }
