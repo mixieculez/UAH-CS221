@@ -12,25 +12,30 @@ class ListNode {
    public:
     ListNode(const Player &p) {
         this->player = p;
-        next = nullptr;
+        next = NULL;
     }
 };
 
 class PlayerList {
-    int lsLen;       // List length
-    ListNode *head;  // First node
-    ListNode *tail;  // Last node
+    int length;          // List length
+    ListNode *head;      // First node
+    ListNode *tail;      // Last node
+    ListNode *iterator;  // Iterator for traversing the list
 
    public:
     PlayerList();   // Constructor
     ~PlayerList();  // Destructor
 
-    bool isEmpty();
-    int getLen();
+    // Accessors
+    int getLen() const;
+    bool isEmpty() const;
+    bool hasNext() const;
+    Player getNext();
 
+    // Mutators
     bool add(const Player &p);
-    bool remove(const Player &p);
     void clear();  // Clear list
+    void resetIterator() { iterator = head; };
 };
 
 #endif

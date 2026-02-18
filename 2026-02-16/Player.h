@@ -3,6 +3,8 @@
 // Clang++ Compiler (LLVM) on macOS 26.2
 // CS 221-01 : Spring 2026
 //
+// UPDATED 2/17/26
+//
 
 #ifndef PLAYER_H
 #define PLAYER_H
@@ -30,8 +32,11 @@ public:
     string getFirstName() const { return firstname; };
     string getLastName() const { return lastname; };
     int getStat(int index) const { return stats[index]; };
-    double computeBattingAverages() const;
-    double computeOnBasePercentage() const;
+    double getBattingAverages() const;
+    double getOnBasePercentage() const;
+    double getSluggingPercentage() const;
+    double getOPS() const;
+
 };
 
 #endif
