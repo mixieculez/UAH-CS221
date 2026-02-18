@@ -37,6 +37,7 @@ class PlayerList {
     bool isEmpty() const;
     bool hasNext() const;
     Player getNext();
+    double getTeamAverage();
 
     // Mutators
     bool add(const Player &p);

@@ -58,3 +58,14 @@ void PlayerList::clear() {
     tail = NULL;
     length = 0;
 }
+
+double PlayerList::getTeamAverage() {
+    double teamBattingSum = 0.0;
+    while (this->hasNext()) { // While we have another player...
+        Player p = this->getNext(); // Get current Player pointed at and then move to the next.
+        teamBattingSum += p.getBattingAverages();
+    }
+    this->resetIterator(); // Pointing iterator back where we found it (head).
+
+    return (teamBattingSum / static_cast<double>(length));
+}
