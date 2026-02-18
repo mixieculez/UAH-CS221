@@ -20,7 +20,6 @@ int main() {
     string inputFile;             // Variable to hold the input file path.
     string outputFile;            // Variable to hold the output file path.
     PlayerList players;           // Linked list to hold our players.
-    double teamBattingSum = 0.0;  // Variable to hold the team batting average.
 
     // Printing our introduction.
     cout << "Welcome to the Baseball Player Statistics Calculator." << endl;
