@@ -50,7 +50,7 @@ class PlayerList {
     bool remove(const string& first, const string& last);  // Remove player from sorted list
     void clear();                  // Clear list
     void resetToForward() { iter = head; };
-    void resetToReverse() { iter = head; };
+    void resetToReverse() { iter = tail; };
 };
 
 #endif

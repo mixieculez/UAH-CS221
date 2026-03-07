@@ -20,8 +20,8 @@ void outputPlayers(PlayerList& players, ostream& o, bool reverse = false);
 
 int main() {
     char test = 'y';        // Our sentinel value for the loop.
-    string inputFile;       // Variable to hold the input file path.
-    string outputFile;      // Variable to hold the output file path.
+    string ifilePath;       // Variable to hold the input file path.
+    string ofilePath;      // Variable to hold the output file path.
     PlayerList players;     // Linked list to hold our players.
     char deleteFlag = 'N';  // Variable to hold user input on player deletion.
 
@@ -37,14 +37,14 @@ int main() {
 
     // Prompting for data.
     cout << "Enter the path to the input file: ";
-    cin >> inputFile;
+    cin >> ifilePath;
 
     cout << "Enter the path to the output file: ";
-    cin >> outputFile;
+    cin >> ofilePath;
 
     // Opening our file streams.
-    ifstream ifile(inputFile);
-    ofstream ofile(outputFile);
+    ifstream ifile(ifilePath);
+    ofstream ofile(ofilePath);
 
     // Checking for invalid fpaths.
     if (!ifile || !ofile) {
@@ -64,7 +64,7 @@ int main() {
     outputPlayers(players, ofile, false);
 
     // Notifying user that it has been written and exit.
-    cout << "Output data has been written to: " << outputFile << endl;
+    cout << "Output data has been written to: " << ofilePath << endl;
 
     // Begin player deletion loop.
     cout << "Would you like to delete a player from the list? (Y/N): " << endl;
@@ -84,9 +84,9 @@ int main() {
         // Attempt player removal and if we get true, then it worked.
         // Otherwise, print we didn't find the player.
         if (players.remove(first, last)) {
-            cout << "Player successfully removed." << endl;
+            cout << "   " << first << " " << last << " successfully removed." << endl;
         } else {
-            cout << "Player not found." << endl;
+            cout << "   " << first << " " << last << " was not found." << endl;
         }
 
         // Write the new list after deletion.
@@ -114,8 +114,8 @@ int main() {
 void outputPlayers(PlayerList& players, ostream& o, bool reverse) {
 
     // Printing the header for our output
-    o << "Team Report — " << players.getLen() << " Players Found" << endl;
-    o << "Overall batting average is " << players.getTeamAverage() << endl;
+    o << "Team Report —  " << players.getLen() << " Players Found" << endl;
+    o << "Overall batting average is " << setprecision(3) << players.getTeamAverage() << endl;
     o << right << setw(20) << "PLAYER NAME" << " : " << right << setw(6)
            << "AVERAGE" << " " << right << setw(4) << "OPS" << endl;
     o << setw(22) << setfill('-') << "+" << setw(14) << setfill('-') << "-"
