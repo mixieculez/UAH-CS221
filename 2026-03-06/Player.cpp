@@ -1,10 +1,10 @@
-//
-// Created by Michael Boyer on 2/17/26.
-// LLVM/Clang on macOS 26.3.1
-// CS 221-01 : Spring 2026
-//
-// Updated 3/6/26.
-//
+/*
+ * Created by Michael Boyer on 2/17/26.
+ * LLVM/Clang on macOS 26.3.1
+ * CS 221-01 : Spring 2026
+ *
+ * Updated 3/6/26.
+ */
 
 #include "Player.h"
 

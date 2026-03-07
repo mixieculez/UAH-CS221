@@ -1,10 +1,10 @@
-//
-// Created by Michael Boyer on 2/17/26.
-// LLVM/Clang on macOS 26.3.1
-// CS 221-01 : Spring 2026
-//
-// Updated 3/6/26.
-//
+/*
+ * Created by Michael Boyer on 2/17/26.
+ * LLVM/Clang on macOS 26.3.1
+ * CS 221-01 : Spring 2026
+ *
+ * Updated 3/6/26.
+ */
 
 #ifndef PLAYERLIST_H
 #define PLAYERLIST_H
@@ -46,9 +46,10 @@ class PlayerList {
     double getTeamAverage();
 
     // Mutators
-    bool add(const Player &p);     // Add player to sorted list
-    bool remove(const string& first, const string& last);  // Remove player from sorted list
-    void clear();                  // Clear list
+    bool add(const Player &p);  // Add player to sorted list
+    bool remove(const string &first,
+                const string &last);  // Remove player from sorted list
+    void clear();                     // Clear list
     void resetToForward() { iter = head; };
     void resetToReverse() { iter = tail; };
 };
