@@ -19,7 +19,6 @@ using namespace std;
 void outputPlayers(PlayerList& players, ostream& o, bool reverse = false);
 
 int main() {
-    char test = 'y';        // Our sentinel value for the loop.
     string ifilePath;       // Variable to hold the input file path.
     string ofilePath;      // Variable to hold the output file path.
     PlayerList players;     // Linked list to hold our players.
@@ -89,18 +88,17 @@ int main() {
             cout << "   " << first << " " << last << " was not found." << endl;
         }
 
-        // Write the new list after deletion.
-        ofile << endl<< "REVISION:" << endl;
-        outputPlayers(players, ofile);  // Write the list after deletion.
-
         cout << "Would you like to delete another player from the list? (Y/N): "
              << endl;
         cin >> deleteFlag;
         deleteFlag = toupper(deleteFlag);
     }
 
-    cout << "Final list, reversed in order: " << endl;
-    outputPlayers(players, cout, true);  // Print the list in reverse order.
+    ofile << endl<< "After deletions:" << endl;
+    outputPlayers(players, ofile);  // Write the list after deletion.
+
+    ofile << endl << "Reversed order: " << endl;
+    outputPlayers(players, ofile, true);  // Print the list in reverse order.
 
     players.clear();  // Clearing our linked list.
 
