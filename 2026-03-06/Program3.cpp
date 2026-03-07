@@ -1,13 +1,19 @@
-//
-// Created by Michael Boyer on 2/17/26.
-// LLVM/Clang on macOS 26.3.1
-// CS 221-01 : Spring 2026
-//
-// Updated 3/6/26.
-//
-#include <iostream>
-#include <iomanip>
+/*
+ * Created by Michael Boyer on 2/17/26.
+ * LLVM/Clang on macOS 26.3.1
+ * CS 221-01 : Spring 2026
+ *
+ * Updated 3/6/26.
+ *
+ * This program is a continuation of Program 2 that uses an implementation of a
+ * sorted, doubly-linked list. The program reads player data from a file, stores
+ * it in the linked list, and then outputs the player data to a file in both
+ * forward and reverse order. It also allows players to be deleted from the list
+ * by a first and last name.
+ */
 #include <fstream>
+#include <iomanip>
+#include <iostream>
 
 #include "Player.h"
 #include "PlayerList.h"
@@ -17,7 +23,7 @@ void outputPlayers(PlayerList& players, ostream& o, bool reverse = false);
 
 int main() {
     string ifilePath;       // Variable to hold the input file path.
-    string ofilePath;      // Variable to hold the output file path.
+    string ofilePath;       // Variable to hold the output file path.
     PlayerList players;     // Linked list to hold our players.
     char deleteFlag = 'N';  // Variable to hold user input on player deletion.
 
@@ -80,7 +86,8 @@ int main() {
         // Attempt player removal and if we get true, then it worked.
         // Otherwise, print we didn't find the player.
         if (players.remove(first, last)) {
-            cout << "   " << first << " " << last << " successfully removed." << endl;
+            cout << "   " << first << " " << last << " successfully removed."
+                 << endl;
         } else {
             cout << "   " << first << " " << last << " was not found." << endl;
         }
@@ -91,7 +98,7 @@ int main() {
         deleteFlag = toupper(deleteFlag);
     }
 
-    ofile << endl<< "After deletions:" << endl;
+    ofile << endl << "After deletions:" << endl;
     outputPlayers(players, ofile);  // Write the list after deletion.
 
     ofile << endl << "Reversed order: " << endl;
@@ -107,16 +114,16 @@ int main() {
 }
 
 void outputPlayers(PlayerList& players, ostream& o, bool reverse) {
-
     // Printing the header for our output
     o << "Team Report —  " << players.getLen() << " Players Found" << endl;
-    o << "Overall batting average is " << setprecision(3) << players.getTeamAverage() << endl;
+    o << "Overall batting average is " << setprecision(3)
+      << players.getTeamAverage() << endl;
     o << right << setw(20) << "PLAYER NAME" << " : " << right << setw(6)
-           << "AVERAGE" << " " << right << setw(4) << "OPS" << endl;
+      << "AVERAGE" << " " << right << setw(4) << "OPS" << endl;
     o << setw(22) << setfill('-') << "+" << setw(14) << setfill('-') << "-"
-           << setfill(' ') << endl;
+      << setfill(' ') << endl;
 
-    if (reverse) { // Using the reverse iterator if the flag is set to true.
+    if (reverse) {  // Using the reverse iterator if the flag is set to true.
         players.resetToReverse();
         while (players.hasPrev()) {
             Player p =
@@ -134,9 +141,8 @@ void outputPlayers(PlayerList& players, ostream& o, bool reverse) {
     } else {
         players.resetToForward();
         while (players.hasNext()) {
-            Player p =
-                players.getNext();  // Getting the Player from the current
-                                    // node and move to the next.
+            Player p = players.getNext();  // Getting the Player from the
+                                           // current node and move to the next.
             string pName = p.getLastName() + ", " +
                            p.getFirstName();  // Formatting name: Last, First.
 
