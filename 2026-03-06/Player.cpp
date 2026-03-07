@@ -1,9 +1,9 @@
 //
-// Created by Michael Boyer on 1/27/26.
-// Clang++ Compiler (LLVM) on macOS 26.2
+// Created by Michael Boyer on 2/17/26.
+// LLVM/Clang on macOS 26.3.1
 // CS 221-01 : Spring 2026
 //
-// UPDATED 2/17/26
+// Updated 3/6/26.
 //
 
 #include "Player.h"
